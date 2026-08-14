@@ -267,15 +267,26 @@ const buildOpenGraphHtml = (request: NextRequest) => {
 </html>`;
 };
 
-const openGraphHeaders = {
-  "cache-control": "public, max-age=300, s-maxage=86400",
+const htmlHeaders = {
   "content-type": "text/html; charset=utf-8",
+  vary: "User-Agent",
+};
+const openGraphHeaders = {
+  ...htmlHeaders,
+  "cache-control": "public, max-age=300, s-maxage=86400",
+};
+const fallbackHeaders = {
+  ...htmlHeaders,
+  "cache-control": "private, no-store, max-age=0",
 };
 
 const redirectToPlatformStore = (request: NextRequest) =>
   NextResponse.redirect(
     getStoreRedirectUrl(request.headers.get("user-agent") ?? ""),
-    307,
+    {
+      headers: fallbackHeaders,
+      status: 307,
+    },
   );
 
 export const GET = (request: NextRequest) => {
@@ -286,7 +297,7 @@ export const GET = (request: NextRequest) => {
   }
 
   return new NextResponse(buildFallbackHtml(request), {
-    headers: openGraphHeaders,
+    headers: fallbackHeaders,
   });
 };
 
