@@ -5,7 +5,7 @@ const KAKAO_APP_SCHEME = "kakao1aac84c9cbd5bf3308a437ae9f57d079";
 const OPEN_GRAPH_TITLE = "부맘 가족 초대";
 const OPEN_GRAPH_DESCRIPTION =
   "가족에게 초대장이 왔어요! 같이 마음을 나누어 볼래요?";
-const OPEN_GRAPH_IMAGE_URL = `${SITE_ORIGIN}/images/opengraph.jpg`;
+const OPEN_GRAPH_IMAGE_URL = `${SITE_ORIGIN}/images/opengraph.jpg?v=2`;
 
 const DEFAULT_IOS_APP_STORE_URL =
   "https://apps.apple.com/kr/search?term=%EB%B6%80%EB%A7%98";
