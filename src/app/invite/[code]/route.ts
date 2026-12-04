@@ -4,8 +4,8 @@ const SITE_ORIGIN = "https://bumum.vercel.app";
 const KAKAO_APP_SCHEME = "kakao1aac84c9cbd5bf3308a437ae9f57d079";
 const OPEN_GRAPH_TITLE = "부맘 가족 초대";
 const OPEN_GRAPH_DESCRIPTION =
-  "가족에게 초대장이 왔어요! 같이 마음을 나누어 볼래요?";
-const OPEN_GRAPH_IMAGE_URL = `${SITE_ORIGIN}/images/opengraph.jpg?v=2`;
+  "링크를 누르고 초대 코드를 넣으면 가족과 편지를 주고받을 수 있어요.";
+const OPEN_GRAPH_IMAGE_URL = `${SITE_ORIGIN}/images/family-invitation.png`;
 
 const DEFAULT_IOS_APP_STORE_URL =
   "https://apps.apple.com/kr/search?term=%EB%B6%80%EB%A7%98";
@@ -96,7 +96,7 @@ const buildFallbackHtml = (request: NextRequest) => {
   <meta property="og:image:secure_url" content="${escapeHtml(
     OPEN_GRAPH_IMAGE_URL,
   )}">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${escapeHtml(OPEN_GRAPH_TITLE)}">
@@ -252,7 +252,7 @@ const buildOpenGraphHtml = (request: NextRequest) => {
   <meta property="og:image:secure_url" content="${escapeHtml(
     OPEN_GRAPH_IMAGE_URL,
   )}">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${escapeHtml(OPEN_GRAPH_TITLE)}">
